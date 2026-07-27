@@ -193,22 +193,28 @@ body[dir="rtl"] .header-content {
     box-shadow 0.25s ease;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
   cursor: pointer;
+  min-width: 0;
 }
 
 html[dir="rtl"] .product-card,
 body[dir="rtl"] .product-card {
   flex-direction: row-reverse;
+}
+
 .product-card.selected .product-info h3 {
   color: var(--brand-red);
 }
 
 .product-card img {
   width: 100px;
-  height: 100px;
+  max-width: 100%;
+  height: auto;
+  max-height: 100px;
   object-fit: contain;
   border-radius: 18px;
   background: #faf4f2;
   padding: 12px;
+  flex-shrink: 0;
 }
 
 .product-actions {
