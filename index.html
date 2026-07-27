@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -19,65 +19,85 @@
     <div class="page-wrapper">
       <!------- Header / Branding ------->
       <header class="site-header">
-        <img src="img/loreal-logo.png" alt="L'Oréal Logo" class="logo" />
-        <h1 class="site-title">Smart Routine &amp; Product Advisor</h1>
+        <div class="brand-badge">L'Oréal Beauty Concierge</div>
+        <div class="header-content">
+          <img src="img/loreal-logo.png" alt="L'Oréal Logo" class="logo" />
+          <div>
+            <h1 class="site-title">Smart Routine &amp; Product Advisor</h1>
+            <p class="site-subtitle">
+              Personalized beauty guidance rooted in product knowledge and
+              modern self-care.
+            </p>
+          </div>
+        </div>
       </header>
 
-      <!-- Category Filter -->
-      <div class="search-section">
-        <select id="categoryFilter">
-          <option value="" disabled selected>Choose a Category</option>
-          <option value="cleanser">Cleansers</option>
-          <option value="moisturizer">Moisturizers & Treatments</option>
-          <option value="haircare">Haircare</option>
-          <option value="makeup">Makeup</option>
-          <option value="hair color">Hair Color</option>
-          <option value="hair styling">Hair Styling</option>
-          <option value="men's grooming">Men's Grooming</option>
-          <option value="suncare">Suncare</option>
-          <option value="fragrance">Fragrance</option>
-        </select>
-      </div>
+      <main class="main-layout">
+        <section class="left-panel">
+          <!-- Category Filter -->
+          <div class="search-section">
+            <select id="categoryFilter">
+              <option value="" disabled selected>Choose a Category</option>
+              <option value="cleanser">Cleansers</option>
+              <option value="moisturizer">Moisturizers & Treatments</option>
+              <option value="haircare">Haircare</option>
+              <option value="makeup">Makeup</option>
+              <option value="hair color">Hair Color</option>
+              <option value="hair styling">Hair Styling</option>
+              <option value="men's grooming">Men's Grooming</option>
+              <option value="suncare">Suncare</option>
+              <option value="fragrance">Fragrance</option>
+            </select>
+          </div>
 
-      <!-- Products Grid -->
-      <div id="productsContainer" class="products-grid"></div>
+          <!-- Products Grid -->
+          <div id="productsContainer" class="products-grid"></div>
+        </section>
 
-      <!-- Selected Products -->
-      <div class="selected-products">
-        <h2>Selected Products</h2>
-        <div id="selectedProductsList"></div>
-        <button id="generateRoutine" class="generate-btn">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Routine
-        </button>
-      </div>
+        <aside class="right-panel">
+          <!-- Selected Products -->
+          <div class="selected-products">
+            <div class="panel-header">
+              <h2>Selected Products</h2>
+              <span class="panel-chip">Ready</span>
+            </div>
+            <div id="selectedProductsList" class="selected-list"></div>
+            <button id="generateRoutine" class="generate-btn">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Routine
+            </button>
+          </div>
 
-      <!------- Chat Area ------->
-      <section class="chatbox">
-        <h2>Let's Build Your Routine</h2>
-        <div id="chatWindow" class="chat-window"></div>
+          <!------- Chat Area ------->
+          <section class="chatbox">
+            <div class="panel-header">
+              <h2>Routine Chat</h2>
+              <span class="panel-chip">Ask anything</span>
+            </div>
+            <div id="chatWindow" class="chat-window"></div>
 
-        <form id="chatForm" class="chat-form">
-          <label for="userInput" class="visually-hidden">Message</label>
-          <input
-            id="userInput"
-            name="userInput"
-            type="text"
-            placeholder="Ask me about products or routines…"
-            autocomplete="off"
-            required
-          />
-          <button type="submit" id="sendBtn">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span class="visually-hidden">Send</span>
-          </button>
-        </form>
-      </section>
+            <form id="chatForm" class="chat-form">
+              <label for="userInput" class="visually-hidden">Message</label>
+              <input
+                id="userInput"
+                name="userInput"
+                type="text"
+                placeholder="Ask me about products or routines…"
+                autocomplete="off"
+                required
+              />
+              <button type="submit" id="sendBtn" class="send-button">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span class="visually-hidden">Send</span>
+              </button>
+            </form>
+          </section>
+        </aside>
+      </main>
 
       <!------- Footer Links ------->
       <footer class="site-footer">
         <p>&copy; 2025 L'Oréal. All rights reserved.</p>
         <nav>
-          <!-- These URLs are placeholders -->
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Use</a>
           <a href="#">Contact</a>
