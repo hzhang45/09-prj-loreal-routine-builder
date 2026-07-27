@@ -34,20 +34,28 @@
 
       <main class="main-layout">
         <section class="left-panel">
-          <!-- Category Filter -->
+          <!-- Category + Search Filters -->
           <div class="search-section">
-            <select id="categoryFilter">
-              <option value="" disabled selected>Choose a Category</option>
-              <option value="cleanser">Cleansers</option>
-              <option value="moisturizer">Moisturizers & Treatments</option>
-              <option value="haircare">Haircare</option>
-              <option value="makeup">Makeup</option>
-              <option value="hair color">Hair Color</option>
-              <option value="hair styling">Hair Styling</option>
-              <option value="men's grooming">Men's Grooming</option>
-              <option value="suncare">Suncare</option>
-              <option value="fragrance">Fragrance</option>
-            </select>
+            <div class="filter-row">
+              <input
+                id="productSearch"
+                type="search"
+                placeholder="Search products by name or keyword…"
+                autocomplete="off"
+              />
+              <select id="categoryFilter">
+                <option value="">All categories</option>
+                <option value="cleanser">Cleansers</option>
+                <option value="moisturizer">Moisturizers & Treatments</option>
+                <option value="haircare">Haircare</option>
+                <option value="makeup">Makeup</option>
+                <option value="hair color">Hair Color</option>
+                <option value="hair styling">Hair Styling</option>
+                <option value="men's grooming">Men's Grooming</option>
+                <option value="suncare">Suncare</option>
+                <option value="fragrance">Fragrance</option>
+              </select>
+            </div>
           </div>
 
           <!-- Products Grid -->
@@ -59,7 +67,12 @@
           <div class="selected-products">
             <div class="panel-header">
               <h2>Selected Products</h2>
-              <span class="panel-chip">Ready</span>
+              <div class="panel-actions">
+                <span class="panel-chip">Ready</span>
+                <button id="clearSelections" type="button" class="clear-btn">
+                  Clear all
+                </button>
+              </div>
             </div>
             <div id="selectedProductsList" class="selected-list"></div>
             <button id="generateRoutine" class="generate-btn">

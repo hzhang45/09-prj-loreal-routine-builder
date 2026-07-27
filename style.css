@@ -27,6 +27,31 @@ body {
   padding: 32px 16px 48px;
 }
 
+html[dir="rtl"],
+body[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .main-layout,
+body[dir="rtl"] .main-layout {
+  direction: rtl;
+}
+
+html[dir="rtl"] .panel-header,
+body[dir="rtl"] .panel-header {
+  justify-content: space-between;
+}
+
+html[dir="rtl"] .chat-window,
+body[dir="rtl"] .chat-window,
+html[dir="rtl"] .selected-products,
+body[dir="rtl"] .selected-products,
+html[dir="rtl"] .chatbox,
+body[dir="rtl"] .chatbox {
+  text-align: right;
+}
+
 .page-wrapper {
   width: min(1200px, 100%);
   background: rgba(255, 255, 255, 0.92);
@@ -60,6 +85,11 @@ body {
   justify-content: space-between;
   gap: 32px;
   flex-wrap: wrap;
+}
+
+html[dir="rtl"] .header-content,
+body[dir="rtl"] .header-content {
+  flex-direction: row-reverse;
 }
 
 .logo {
@@ -99,9 +129,16 @@ body {
   display: block;
 }
 
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 16px;
+}
+
+.search-section input,
 .search-section select {
   width: 100%;
-  padding: 18px 22px;
+  padding: 16px 20px;
   font-size: 1rem;
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 20px;
@@ -109,6 +146,26 @@ body {
   color: var(--text);
   font-weight: 500;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.search-section input {
+  min-width: 0;
+}
+
+.search-section select:focus,
+.search-section input:focus {
+  outline: 2px solid rgba(255, 0, 59, 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .search-section select:focus {
@@ -135,11 +192,14 @@ body {
     border-color 0.25s ease,
     box-shadow 0.25s ease;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  cursor: pointer;
 }
 
-.product-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 0, 59, 0.24);
+html[dir="rtl"] .product-card,
+body[dir="rtl"] .product-card {
+  flex-direction: row-reverse;
+.product-card.selected .product-info h3 {
+  color: var(--brand-red);
 }
 
 .product-card img {
@@ -149,6 +209,54 @@ body {
   border-radius: 18px;
   background: #faf4f2;
   padding: 12px;
+}
+
+.product-actions {
+  margin-top: 14px;
+}
+
+.toggle-description {
+  appearance: none;
+  border: none;
+  color: var(--brand-red);
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.toggle-description:hover,
+.toggle-description:focus {
+  color: #c20032;
+  text-decoration: underline;
+}
+
+.product-description {
+  margin-top: 18px;
+  padding: 0 18px;
+  border-radius: 20px;
+  background: rgba(255, 0, 59, 0.05);
+  border: 1px solid rgba(255, 0, 59, 0.12);
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.3s ease,
+    padding 0.3s ease,
+    opacity 0.3s ease;
+  opacity: 0;
+}
+
+.product-description.expanded {
+  max-height: 240px;
+  padding: 18px;
+  opacity: 1;
+}
+
+.product-description p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 0.94rem;
 }
 
 .product-card .product-info {
@@ -232,6 +340,11 @@ body {
   border: 1px solid rgba(255, 0, 59, 0.12);
 }
 
+html[dir="rtl"] .selected-item,
+body[dir="rtl"] .selected-item {
+  flex-direction: row-reverse;
+}
+
 .selected-item span {
   color: var(--text);
   font-weight: 600;
@@ -241,8 +354,16 @@ body {
   background: transparent;
   border: none;
   color: var(--brand-red);
-  font-size: 1rem;
+  font-size: 0.95rem;
   cursor: pointer;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.selected-item button:hover {
+  color: #c20032;
+  transform: translateX(2px);
 }
 
 .generate-btn,
@@ -307,10 +428,20 @@ body {
   align-items: flex-end;
 }
 
+html[dir="rtl"] .chat-message.user,
+body[dir="rtl"] .chat-message.user {
+  align-items: flex-start;
+}
+
 .chat-message.user .message-bubble {
   background: #ffdee5;
   color: var(--text);
   border-radius: 20px 20px 8px 20px;
+}
+
+html[dir="rtl"] .chat-message.user .message-bubble,
+body[dir="rtl"] .chat-message.user .message-bubble {
+  border-radius: 20px 20px 20px 8px;
 }
 
 .chat-message.assistant .message-bubble {
@@ -318,6 +449,54 @@ body {
   color: var(--text);
   border-radius: 20px 20px 20px 8px;
   border: 1px solid rgba(28, 28, 28, 0.08);
+}
+
+html[dir="rtl"] .chat-message.assistant .message-bubble,
+body[dir="rtl"] .chat-message.assistant .message-bubble {
+  border-radius: 20px 20px 8px 20px;
+}
+
+.chat-message.typing-indicator .message-bubble {
+  background: rgba(255, 0, 59, 0.08);
+  border: 1px solid rgba(255, 0, 59, 0.12);
+  box-shadow: none;
+  border-radius: 20px;
+  padding: 14px 18px;
+}
+
+.typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.typing-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--brand-red);
+  border-radius: 999px;
+  opacity: 0.3;
+  animation: typingPulse 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typingPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
 }
 
 .message-bubble {
