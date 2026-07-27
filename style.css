@@ -117,6 +117,7 @@ body[dir="rtl"] .header-content {
   grid-template-columns: 1.5fr 1fr;
   gap: 32px;
   padding: 32px 48px 48px;
+  align-items: start;
 }
 
 .left-panel,
@@ -330,6 +331,10 @@ body[dir="rtl"] .product-card {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.04);
 }
 
+.right-panel {
+  align-self: start;
+}
+
 .selected-list {
   display: grid;
   gap: 12px;
@@ -408,7 +413,8 @@ body[dir="rtl"] .selected-item {
 }
 
 .chat-window {
-  min-height: 300px;
+  min-height: 240px;
+  max-height: 420px;
   background: linear-gradient(180deg, #fffdfb 0%, #fff4f3 100%);
   border-radius: 28px;
   padding: 24px;
